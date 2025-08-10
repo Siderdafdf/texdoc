@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Document Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar - Document List -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>My Documents</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search documents...">
+                </div>
+            </div>
+            
+            <div class="document-list" id="documentList">
+                <div class="no-documents" id="noDocumentsMessage">
+                    <p>No documents yet</p>
+                    <p>Create your first document!</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area - Text Editor -->
+        <main class="main-content">
+            <div class="editor-header">
+                <div class="title-container">
+                    <label for="documentTitle" class="form-label">Document Title</label>
+                    <input type="text" id="documentTitle" class="form-control" placeholder="Enter document title (optional)">
+                </div>
+                
+                <div class="editor-controls">
+                    <button id="newDocBtn" class="btn btn--secondary">New Document</button>
+                    <button id="saveDocBtn" class="btn btn--primary">Save Document</button>
+                    <button id="clearBtn" class="btn btn--outline">Clear</button>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <label for="documentContent" class="form-label">Content</label>
+                <textarea id="documentContent" class="form-control editor-textarea" placeholder="Paste or type your text content here..."></textarea>
+                
+                <div class="editor-stats">
+                    <span id="wordCount">Words: 0</span>
+                    <span id="charCount">Characters: 0</span>
+                </div>
+            </div>
+
+            <!-- Success/Error Messages -->
+            <div id="messageContainer" class="message-container hidden"></div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="btn btn--outline">Cancel</button>
+                <button id="modalConfirmBtn" class="btn btn--primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
